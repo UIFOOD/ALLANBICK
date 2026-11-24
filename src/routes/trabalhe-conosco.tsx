@@ -1,17 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { pageHead } from "@/lib/seo";
 import { useState, type FormEvent } from "react";
 import { Send, CheckCircle2, Briefcase, HeartHandshake, TrendingUp, Users } from "lucide-react";
 import { waLink } from "@/lib/brand";
 
 export const Route = createFileRoute("/trabalhe-conosco")({
-  head: () => ({
-    meta: [
-      { title: "Trabalhe Conosco | Allanbick Locações e Serviços — Barreiras-BA" },
-      { name: "description", content: "Envie seu currículo para a Allanbick Locações e Serviços em Barreiras-BA. Vagas para montadores, motoristas, auxiliares de eventos, operadores de som e mais." },
-      { property: "og:title", content: "Trabalhe Conosco — Allanbick Locações" },
-      { property: "og:description", content: "Faça parte do time Allanbick. Envie seu currículo pelo WhatsApp." },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      path: "/trabalhe-conosco",
+      title: "Trabalhe Conosco | Allanbick Locações e Serviços — Barreiras-BA",
+      description:
+        "Envie seu currículo para a Allanbick Locações e Serviços em Barreiras-BA. Vagas para montadores, motoristas, auxiliares de eventos, operadores de som e mais.",
+    }),
   component: TrabalheConoscoPage,
 });
 
@@ -37,7 +37,7 @@ function TrabalheConoscoPage() {
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const d = new FormData(e.currentTarget);
-    const msg = `Olá! Tenho interesse em trabalhar na Allanbick.\n\nNome: ${d.get("nome")}\nIdade: ${d.get("idade") || "—"}\nCidade: ${d.get("cidade") || "—"}\nÁrea de interesse: ${d.get("area") || "—"}\nExperiência: ${d.get("experiencia") || "—"}\n\n${d.get("mensagem") || ""}`;
+    const msg = `Olá! Vim pelo site da Allanbick Locações e tenho interesse em trabalhar na empresa.\n\nNome: ${d.get("nome")}\nIdade: ${d.get("idade") || "—"}\nCidade: ${d.get("cidade") || "—"}\nÁrea de interesse: ${d.get("area") || "—"}\nExperiência: ${d.get("experiencia") || "—"}\n\n${d.get("mensagem") || ""}`;
     window.open(waLink(msg), "_blank", "noopener");
     setSent(true);
   };

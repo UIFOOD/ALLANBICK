@@ -6,6 +6,7 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
@@ -14,6 +15,8 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { WhatsAppFab } from "@/components/site/WhatsAppFab";
+import { BRAND } from "@/lib/brand";
+import { businessSchema } from "@/lib/seo";
 
 function NotFoundComponent() {
   return (
@@ -37,7 +40,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
@@ -73,22 +76,22 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Allanbick Locações e Serviços | Locação para Eventos em Barreiras-BA" },
-      { name: "description", content: "Empresa de locação para eventos e obras em Barreiras e região. Banheiros químicos e de luxo, tendas, sonorização, mobiliário e disciplinadores. Qualidade, segurança e agilidade." },
-      { name: "keywords", content: "empresa de locação Barreiras, locação para eventos Barreiras, banheiro químico Barreiras, banheiro de luxo Barreiras, tendas 5x5, tendas 10x10, locação de sonorização Barreiras, mobiliário para eventos, disciplinadores eventos, Allanbick Locações" },
-      { name: "author", content: "Allanbick Locações e Serviços" },
-      { name: "robots", content: "index, follow" },
+      {
+        name: "description",
+        content:
+          "Empresa de locação para eventos e obras em Barreiras e região. Banheiros químicos e de luxo, tendas, sonorização, mobiliário e disciplinadores. Qualidade, segurança e agilidade.",
+      },
+      { name: "author", content: BRAND.fullName },
+      {
+        name: "robots",
+        content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      },
       { name: "geo.region", content: "BR-BA" },
       { name: "geo.placename", content: "Barreiras" },
-      { property: "og:title", content: "Allanbick Locações e Serviços | Locação para Eventos em Barreiras-BA" },
-      { property: "og:description", content: "Empresa de locação para eventos e obras em Barreiras e região. Banheiros químicos e de luxo, tendas, sonorização, mobiliário e disciplinadores. Qualidade, segurança e agilidade." },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "pt_BR" },
-      { property: "og:site_name", content: "Allanbick Locações e Serviços" },
+      { property: "og:site_name", content: BRAND.fullName },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Allanbick Locações e Serviços | Locação para Eventos em Barreiras-BA" },
-      { name: "twitter:description", content: "Empresa de locação para eventos e obras em Barreiras e região. Banheiros químicos e de luxo, tendas, sonorização, mobiliário e disciplinadores. Qualidade, segurança e agilidade." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/c8c4f615-bae0-4117-84bd-74d29621e1d3/id-preview-bb3fedea--c24c3dd8-d3f9-4ac6-9953-235b9101ecbb.lovable.app-1782431844984.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/c8c4f615-bae0-4117-84bd-74d29621e1d3/id-preview-bb3fedea--c24c3dd8-d3f9-4ac6-9953-235b9101ecbb.lovable.app-1782431844984.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -97,22 +100,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Nunito+Sans:wght@400;500;600;700&display=swap" },
     ],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "LocalBusiness",
-          name: "Allanbick Locações e Serviços",
-          image: "https://res.cloudinary.com/duxxfpukn/image/upload/v1782430642/ChatGPT_Image_25_de_jun._de_2026_20_37_03_wxafjg.png",
-          telephone: "+55 77 99861-7512",
-          areaServed: "Barreiras e região, BA",
-          address: { "@type": "PostalAddress", addressLocality: "Barreiras", addressRegion: "BA", addressCountry: "BR" },
-          description: "Locação de banheiros químicos e de luxo, tendas, sonorização, mobiliário e disciplinadores para eventos e obras.",
-          sameAs: ["https://www.instagram.com/allanbicklocacoes/"],
-        }),
-      },
-    ],
+    scripts: [businessSchema],
   }),
   shellComponent: RootShell,
   component: RootComponent,

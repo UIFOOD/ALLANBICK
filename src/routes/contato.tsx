@@ -1,17 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { pageHead } from "@/lib/seo";
 import { useState, type FormEvent } from "react";
 import { Phone, MapPin, Clock, Instagram, MessageCircle, Mail, Send, CheckCircle2 } from "lucide-react";
 import { BRAND, waLink } from "@/lib/brand";
 
 export const Route = createFileRoute("/contato")({
-  head: () => ({
-    meta: [
-      { title: "Contato | Allanbick Locações e Serviços — Barreiras-BA" },
-      { name: "description", content: "Fale com a Allanbick Locações: WhatsApp 77 99861-7512. Atendemos Barreiras e região com locação de banheiros, tendas, sonorização e mobiliário para eventos." },
-      { property: "og:title", content: "Contato — Allanbick Locações" },
-      { property: "og:description", content: "WhatsApp, telefone e formulário para solicitar orçamento. Barreiras-BA." },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      path: "/contato",
+      title: "Contato e Orçamento | Allanbick Locações — Barreiras-BA",
+      description:
+        "Fale com a Allanbick Locações: WhatsApp 77 99861-7512. Atendemos Barreiras e região com locação de banheiros, tendas, sonorização e mobiliário para eventos.",
+    }),
   component: ContatoPage,
 });
 
@@ -21,7 +21,7 @@ function ContatoPage() {
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
-    const msg = `Olá! Meu nome é ${data.get("nome")}.\n\nEvento: ${data.get("evento") || "—"}\nData: ${data.get("data") || "—"}\nLocal: ${data.get("local") || "—"}\n\n${data.get("mensagem") || ""}`;
+    const msg = `Olá! Vim pelo site da Allanbick Locações. Meu nome é ${data.get("nome")}.\n\nTelefone: ${data.get("telefone") || "—"}\nEvento: ${data.get("evento") || "—"}\nData: ${data.get("data") || "—"}\nLocal: ${data.get("local") || "—"}\n\n${data.get("mensagem") || ""}`;
     window.open(waLink(msg), "_blank", "noopener");
     setSent(true);
   };
@@ -47,7 +47,7 @@ function ContatoPage() {
         {/* Info side */}
         <aside className="lg:col-span-2 space-y-4">
           <a
-            href={waLink("Olá! Gostaria de um orçamento.")}
+            href={waLink("Olá! Vim pelo site da Allanbick Locações e gostaria de um orçamento.")}
             target="_blank"
             rel="noopener noreferrer"
             className="group flex items-start gap-4 rounded-2xl bg-[var(--ink)] text-foreground p-6 hover:-translate-y-1 transition shadow-[var(--shadow-luxury)]"

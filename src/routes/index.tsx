@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { pageHead } from "@/lib/seo";
 import { motion } from "motion/react";
 import {
   ShieldCheck, Clock,
@@ -8,15 +9,13 @@ import { ShuffleHero } from "@/components/site/ShuffleHero";
 import { BRAND, waLink } from "@/lib/brand";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Allanbick Locações | Locação para Eventos em Barreiras-BA" },
-      { name: "description", content: "Locação profissional em Barreiras e região: sonorização, painel de LED, estrutura Q30, tendas, banheiros de luxo, mobiliário e disciplinadores. Faça seu orçamento." },
-      { property: "og:title", content: "Allanbick Locações | Estrutura profissional para seu evento" },
-      { property: "og:description", content: "Sonorização, painel de LED, estrutura Q30, tendas, banheiros de luxo e mobiliário para eventos em Barreiras-BA." },
-      { property: "og:image", content: "https://res.cloudinary.com/duxxfpukn/image/upload/v1784674366/ChatGPT_Image_21_de_jul._de_2026_19_14_41_bdudcj.png" },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      path: "/",
+      title: "Locação para Eventos e Obras em Barreiras-BA | Allanbick Locações",
+      description:
+        "Locação em Barreiras-BA e região: banheiro químico e de luxo, tendas 5x5 e 10x10, sonorização, painel de LED, palco Q30, mobiliário e disciplinadores. Orçamento rápido no WhatsApp.",
+    }),
   component: HomePage,
 });
 
@@ -145,7 +144,7 @@ function HomePage() {
                 <div className="relative aspect-[4/3] overflow-hidden">
                   <img
                     src={s.img}
-                    alt={s.title}
+                    alt={`${s.title} para eventos em Barreiras-BA — Allanbick Locações`}
                     loading="lazy"
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
@@ -171,7 +170,7 @@ function HomePage() {
 
           <div className="mt-10 flex justify-center">
             <a
-              href={waLink("Olá! Gostaria de um orçamento para meu evento.")}
+              href={waLink("Olá! Vim pelo site da Allanbick Locações e gostaria de um orçamento para meu evento.")}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full px-8 py-4 font-semibold text-white shadow-lg hover:-translate-y-0.5 transition"
@@ -277,7 +276,7 @@ function HomePage() {
             </p>
             <div className="flex flex-wrap gap-3 justify-center">
               <a
-                href={waLink("Olá! Gostaria de fazer um orçamento.")}
+                href={waLink("Olá! Vim pelo site da Allanbick Locações e gostaria de fazer um orçamento.")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-sm px-8 py-4 font-semibold text-neutral-900 bg-[var(--gold)] hover:bg-[var(--gold)]/90 transition-colors"

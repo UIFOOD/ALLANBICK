@@ -86,7 +86,7 @@ export function Footer() {
               </a>
             </li>
             <li>
-              <a href={waLink("Olá! Vim pelo site.")} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-[var(--gold)] transition-colors">
+              <a href={waLink("Olá! Vim pelo site da Allanbick Locações.")} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-[var(--gold)] transition-colors">
                 <MessageCircle className="size-4" /> WhatsApp
               </a>
             </li>

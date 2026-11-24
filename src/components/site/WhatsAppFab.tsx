@@ -4,7 +4,7 @@ import { MessageCircle } from "lucide-react";
 export function WhatsAppFab() {
   return (
     <a
-      href={waLink("Olá! Gostaria de mais informações.")}
+      href={waLink("Olá! Vim pelo site da Allanbick Locações e gostaria de mais informações.")}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Falar no WhatsApp"

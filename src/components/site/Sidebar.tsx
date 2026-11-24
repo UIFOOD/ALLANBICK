@@ -113,7 +113,7 @@ export function Sidebar({ open, onClose }: SidebarProps) {
         {/* Contact */}
         <div className="mt-auto space-y-4 border-t border-neutral-200 px-6 py-6">
           <a
-            href={waLink("Olá! Gostaria de fazer um orçamento.")}
+            href={waLink("Olá! Vim pelo site da Allanbick Locações e gostaria de fazer um orçamento.")}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex w-full items-center justify-center gap-2 rounded-sm bg-[var(--gold)] px-5 py-3.5 text-sm font-semibold uppercase tracking-wide text-neutral-900 transition-colors hover:bg-[var(--gold)]/90"

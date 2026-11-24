@@ -67,7 +67,7 @@ export function Header() {
 
           <div className="flex items-center gap-2">
             <a
-              href={waLink("Olá! Gostaria de fazer um orçamento.")}
+              href={waLink("Olá! Vim pelo site da Allanbick Locações e gostaria de fazer um orçamento.")}
               target="_blank"
               rel="noopener noreferrer"
               className="hidden md:inline-flex items-center gap-2 rounded-sm bg-[var(--gold)] px-5 py-2.5 text-sm font-semibold uppercase tracking-wide text-neutral-900 transition-colors hover:bg-[var(--gold)]/90"

@@ -1,18 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { pageHead } from "@/lib/seo";
 import { motion } from "motion/react";
 import { CheckCircle2, ArrowRight } from "lucide-react";
 import { waLink } from "@/lib/brand";
 
 export const Route = createFileRoute("/nosso-trabalho")({
-  head: () => ({
-    meta: [
-      { title: "Nosso Trabalho | Allanbick Locações e Serviços" },
-      { name: "description", content: "Conheça os trabalhos realizados pela Allanbick Locações em Barreiras-BA: casamentos, formaturas, shows, eventos corporativos e obras com banheiros de luxo, tendas e sonorização." },
-      { property: "og:title", content: "Nosso Trabalho — Allanbick Locações" },
-      { property: "og:description", content: "Galeria de eventos atendidos com estrutura profissional em Barreiras e região." },
-      { property: "og:image", content: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1200&q=80" },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      path: "/nosso-trabalho",
+      title: "Eventos Atendidos em Barreiras-BA | Allanbick Locações",
+      description:
+        "Conheça os trabalhos realizados pela Allanbick Locações em Barreiras-BA: casamentos, formaturas, shows, eventos corporativos e obras com banheiros de luxo, tendas e sonorização.",
+    }),
   component: NossoTrabalhoPage,
 });
 
@@ -173,7 +172,7 @@ function NossoTrabalhoPage() {
             poucas horas.
           </p>
           <a
-            href={waLink("Olá! Vi a página de trabalhos e gostaria de um orçamento.")}
+            href={waLink("Olá! Vim pelo site da Allanbick Locações, vi a página de trabalhos e gostaria de um orçamento.")}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full px-8 py-4 font-semibold text-white"

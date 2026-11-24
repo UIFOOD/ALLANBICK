@@ -132,7 +132,7 @@ export const ShuffleHero = () => {
           </p>
           <div className="flex flex-wrap gap-3">
             <a
-              href={waLink("Olá! Gostaria de um orçamento para meu evento.")}
+              href={waLink("Olá! Vim pelo site da Allanbick Locações e gostaria de um orçamento para meu evento.")}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground font-semibold py-3.5 px-7 shadow-[var(--shadow-luxury)] hover:-translate-y-0.5 transition"
